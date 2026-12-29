@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0B2F6B">
+<title>Directorio Carretero RED</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F3F5F8;color:#14213D;font:17px system-ui,sans-serif}
+header{background:#0B2F6B;color:#fff;padding:18px 16px;border-bottom:6px solid #D0021B}h1{margin:0;font-size:22px}
+main{max-width:600px;margin:auto;padding:16px}
+button,select,a.b{font:inherit;width:100%;min-height:52px;border-radius:10px;border:2px solid #0B2F6B;margin-top:10px}
+button{background:#0B2F6B;color:#fff;font-weight:700}.cat{min-height:84px;font-size:20px}
+.back{background:#fff;color:#0B2F6B}select{background:#fff;padding:0 10px}
+article{background:#fff;border-radius:12px;padding:14px;margin-top:14px;border-left:5px solid #0B2F6B}
+h2{margin:0;font-size:19px}p{margin:6px 0 0;white-space:pre-line}
+a.b{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;color:#fff;background:#D0021B;border:0}
+a.w{background:#10763F}a.m{background:#0B2F6B}small{display:block;margin-top:16px;color:#4A5568}
+</style></head><body><header><h1>Directorio Carretero RED</h1></header><main id="app">Cargando…</main>
+<script>
+// Pegue aquí el enlace CSV de la hoja de Google publicada en la web
+const HOJA = "";
+const RESPALDO = [{"Proveedor": "Rescates Carreteros ALA", "Categoría": "Servicio Carretero", "Estado": "San Luis Potosí", "Tipo de Servicio": "Rescate Carretero", "Ciudad": "Matehuala, SLP", "Telefono": "4881206027", "Telefono 2": "", "Whatsapp": "4881206027", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "", "Autorizado": "Sí"}, {"Proveedor": "Servicio Diesel Herba", "Categoría": "Servicio Carretero", "Estado": "San Luis Potosí", "Tipo de Servicio": "Rescate Carretero", "Ciudad": "Matehuala, SLP", "Telefono": "4442571153", "Telefono 2": "", "Whatsapp": "4442571153", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "https://maps.app.goo.gl/5HFQrQB5ZqwPDoa2A", "Autorizado": "Sí"}, {"Proveedor": "GTS Asistencia Carretera", "Categoría": "Servicio Carretero", "Estado": "Nacional", "Tipo de Servicio": "Rescate Carretero; Talachas", "Ciudad": "Cobertura Nacional", "Telefono": "3348690714", "Telefono 2": "4961438582", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "", "Autorizado": "Sí"}, {"Proveedor": "Puro Diesel", "Categoría": "Servicio Carretero", "Estado": "Aguascalientes", "Tipo de Servicio": "Rescate Carretero", "Ciudad": "Aguascalientes, Ags", "Telefono": "4492882181", "Telefono 2": "8120300178", "Whatsapp": "", "24 Hrs": "No", "Detalles": "", "Link Maps": "", "Autorizado": "Sí"}, {"Proveedor": "Diesel Brothers", "Categoría": "Servicio Carretero", "Estado": "Coahuila; San Luis Potosí; Nuevo León", "Tipo de Servicio": "Rescate Carretero", "Ciudad": "Mty, Nl; Saltillo, Coah; San Luis Potosí, SLP", "Telefono": "8119389148", "Telefono 2": "", "Whatsapp": "8119389148", "24 Hrs": "Sí", "Detalles": "Servicios:\n\nElectrico \nEscaneo\nEliminacion sistema postratamiento\nFan clutch\nTurbos\nVgt\nCompresores de aire\nSistemas de aire\nFrenos\nSuspension\nDiferenciales\nFallas en gral", "Link Maps": "", "Autorizado": "Sí"}, {"Proveedor": "Servicio Carretero El Abadín", "Categoría": "Servicio Carretero", "Estado": "San Luis Potosí", "Tipo de Servicio": "Talachas; Rescate Carretero", "Ciudad": "Guadalcazar SLP", "Telefono": "4444951382", "Telefono 2": "4448572739", "Whatsapp": "4444951382", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "https://maps.app.goo.gl/3KupZdbSYSc5w5C17", "Autorizado": "Sí"}, {"Proveedor": "Gasomax la Estancia", "Categoría": "Combustible", "Estado": "San Luis Potosí", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Villa de Guadalupe, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/tmdiHrNTY5AZjf8L7", "Autorizado": "Sí"}, {"Proveedor": "XStop Central 57", "Categoría": "Paradero", "Estado": "San Luis Potosí", "Tipo de Servicio": "Paradero Seguro", "Ciudad": "San Bartolo, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "https://maps.app.goo.gl/dDeiZ4Y8s8sPuirg8", "Autorizado": "Sí"}, {"Proveedor": "Gasomax la Central 57", "Categoría": "Combustible", "Estado": "San Luis Potosí", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "San Bartolo, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/tmdiHrNTY5AZjf8L7", "Autorizado": "Sí"}, {"Proveedor": "Mobil Autopista (ADN)", "Categoría": "Combustible", "Estado": "Nuevo León", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Cienega de Flores, NL", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/KdXUo5ykB7oX1g9E6", "Autorizado": "Sí"}, {"Proveedor": "Mobil Parador El Sol", "Categoría": "Combustible", "Estado": "San Luis Potosí", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Villa de Guadalupe, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/EvcPaC5xrKWBf8Uu7", "Autorizado": "Sí"}, {"Proveedor": "Mobil Parador Aliplano", "Categoría": "Combustible", "Estado": "San Luis Potosí", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Guadalcazar SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/Hzf5bfTi1R8m2wFn7", "Autorizado": "Sí"}, {"Proveedor": "Mobil Peotillos", "Categoría": "Combustible", "Estado": "San Luis Potosí", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Peyote, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/FdyeonNbkeGRDVvy6", "Autorizado": "Sí"}, {"Proveedor": "Husares LDM", "Categoría": "Combustible", "Estado": "Jalisco", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Lagos de Moreno, Jal", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/qrcDHwTUqJzpd76K9", "Autorizado": "Sí"}, {"Proveedor": "Mobil Sesteo", "Categoría": "Combustible", "Estado": "Nuevo León", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Garcia, Nuevo Leon", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/K1Fw6Wa4PWyiAuFp6", "Autorizado": "Sí"}, {"Proveedor": "XStop La Estancia", "Categoría": "Paradero", "Estado": "San Luis Potosí", "Tipo de Servicio": "Paradero Seguro", "Ciudad": "Villa de Guadalupe, SLP", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "", "Link Maps": "https://maps.app.goo.gl/tmdiHrNTY5AZjf8L7", "Autorizado": "Sí"}, {"Proveedor": "Estacion Montoro SA DE CV", "Categoría": "Combustible", "Estado": "Aguascalientes", "Tipo de Servicio": "Estacion de Carga", "Ciudad": "Aguascalientes, Ags", "Telefono": "", "Telefono 2": "", "Whatsapp": "", "24 Hrs": "Sí", "Detalles": "Diesel UBA", "Link Maps": "https://maps.app.goo.gl/xRd9cQqNfRoGXJeg7", "Autorizado": "Sí"}];
+const CATS = [["Servicio Carretero","Servicio carretero"],["Combustible","Estación de combustible"],["Paradero","Paradero"]];
+let datos = RESPALDO, cat = "", est = "", tipo = "", aviso = "";
+const esc = s => String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lista = s => String(s||"").split(";").map(x=>x.trim()).filter(Boolean);
+const si = s => /^(s[ií]|verdadero|true)$/i.test(String(s||"").trim());
+function csv(t){const F=[];let f=[],v="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}
+  else if(c=='"')q=true;else if(c==","){f.push(v);v=""}
+  else if(c=="\n"){f.push(v);F.push(f);f=[];v=""}else if(c!="\r")v+=c}
+ if(v||f.length){f.push(v);F.push(f)}
+ const h=F.shift();return F.map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),r[i]||""])))}
+const tel = s => String(s||"").replace(/\D/g,"");
+const link = (cl,url,txt) => `<a class="b ${cl}" href="${esc(url)}">${esc(txt)}</a>`;
+const opts = (vals,sel,todo) => `<option value="">${todo}</option>`+[...new Set(vals)].sort().map(v=>`<option ${v==sel?"selected":""}>${esc(v)}</option>`).join("");
+function pintar(){
+ const app=document.getElementById("app");
+ if(!cat){app.innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}">${c[1]}</button>`).join("")+`<small>${aviso}</small>`;return}
+ const base=datos.filter(d=>si(d.Autorizado)&&d.Proveedor&&d["Categoría"]==cat);
+ const ver=base.filter(d=>(!est||lista(d.Estado).some(e=>e==est||e=="Nacional"))&&(!tipo||lista(d["Tipo de Servicio"]).includes(tipo)));
+ app.innerHTML=`<button class="back">Regresar</button>
+ <select id="e" aria-label="Estado">${opts(base.flatMap(d=>lista(d.Estado)),est,"Todos los estados")}</select>
+ <select id="t" aria-label="Tipo de servicio">${opts(base.flatMap(d=>lista(d["Tipo de Servicio"])),tipo,"Todos los servicios")}</select>`+
+ (ver.map(d=>`<article><h2>${esc(d.Proveedor)}</h2><p>${esc(lista(d.Ciudad).join(" / "))}\n${esc(lista(d.Estado).join(", "))}${si(d["24 Hrs"])?"\nAbierto 24 horas":""}</p>`+
+  (d.Detalles?`<details><summary>Ver detalles</summary><p>${esc(d.Detalles)}</p></details>`:"")+
+  [d.Telefono,d["Telefono 2"]].filter(tel).map(n=>link("",`tel:${tel(n)}`,`Llamar ${n}`)).join("")+
+  (tel(d.Whatsapp)?link("w",`https://wa.me/52${tel(d.Whatsapp).slice(-10)}`,"WhatsApp"):"")+
+  (/^https:\/\//.test(d["Link Maps"])?link("m",d["Link Maps"],"Cómo llegar"):"")+`</article>`).join("")||"<p>No hay registros con estos filtros.</p>");
+}
+document.getElementById("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c||"";est=tipo="";pintar();scrollTo(0,0)});
+document.getElementById("app").addEventListener("change",e=>{if(e.target.id=="e")est=e.target.value;else tipo=e.target.value;pintar()});
+async function cargar(){
+ if(!HOJA){pintar();return}
+ try{const r=await fetch(HOJA,{cache:"no-store"});if(!r.ok)throw 0;const d=csv(await r.text());
+  if(!d.length||!("Proveedor" in d[0]))throw 0;datos=d;try{localStorage.setItem("dir",JSON.stringify(d))}catch(e){}}
+ catch(e){try{datos=JSON.parse(localStorage.getItem("dir"))||RESPALDO}catch(x){}aviso="No se pudo actualizar. Se muestran datos guardados."}
+ pintar()}
+pintar();cargar();
+</script></body></html>
