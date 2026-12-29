@@ -46,7 +46,7 @@ function verMapa(app){
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mapa);
  const g=pts.map(({d,p})=>{
   const ir=/^https:\/\//.test(d["Link Maps"])?d["Link Maps"]:`https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[2]}`;
-  return L.circleMarker([+p[1],+p[2]],{radius:11,color:"#fff",fillColor:"#D0021B",fillOpacity:1}).addTo(mapa)
+  return L.marker([+p[1],+p[2]],{icon:L.divIcon({className:"",html:'<div style="width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #D0021B;font-size:20px;line-height:30px;text-align:center">⛽</div>',iconSize:[36,36],iconAnchor:[18,18]})}).addTo(mapa),color:"#fff",fillColor:"#D0021B",fillOpacity:1}).addTo(mapa)
    .bindPopup(`<b>${esc(d.Proveedor)}</b><br>${esc(d.Ciudad)}<br><a href="${esc(ir)}">Cómo llegar</a>`)});
  if(g.length)mapa.fitBounds(L.featureGroup(g).getBounds().pad(.2),{maxZoom:12});
 }
