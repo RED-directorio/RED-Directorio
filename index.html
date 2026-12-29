@@ -2,7 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0B2F6B">
 <title>Directorio Carretero RED</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
+#mapa{height:70vh;margin-top:12px;border-radius:12px}
 *{box-sizing:border-box}body{margin:0;background:#F3F5F8;color:#14213D;font:17px system-ui,sans-serif}
 header{background:#0B2F6B;color:#fff;padding:18px 16px;border-bottom:6px solid #D0021B}h1{margin:0;font-size:22px}
 main{max-width:600px;margin:auto;padding:16px}
@@ -33,9 +36,25 @@ function csv(t){const F=[];let f=[],v="",q=false;t=t.replace(/^\uFEFF/,"");
 const tel = s => String(s||"").replace(/\D/g,"");
 const link = (cl,url,txt) => `<a class="b ${cl}" href="${esc(url)}">${esc(txt)}</a>`;
 const opts = (vals,sel,todo) => `<option value="">${todo}</option>`+[...new Set(vals)].sort().map(v=>`<option ${v==sel?"selected":""}>${esc(v)}</option>`).join("");
+let mapa=null;
+function verMapa(app){
+ const todas=datos.filter(d=>si(d.Autorizado)&&d.Proveedor&&d["Categoría"]=="Combustible");
+ const pts=todas.map(d=>({d,p:String(d.Coordenadas||"").match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/)})).filter(x=>x.p);
+ app.innerHTML=`<button class="back">Regresar</button><div id="mapa"></div><small>${pts.length} de ${todas.length} estaciones en el mapa</small>`;
+ if(!window.L){document.getElementById("mapa").textContent="No se pudo cargar el mapa. Revise su señal.";return}
+ mapa=L.map("mapa").setView([23.6,-102.5],5);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(mapa);
+ const g=pts.map(({d,p})=>{
+  const ir=/^https:\/\//.test(d["Link Maps"])?d["Link Maps"]:`https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[2]}`;
+  return L.circleMarker([+p[1],+p[2]],{radius:11,color:"#fff",fillColor:"#D0021B",fillOpacity:1}).addTo(mapa)
+   .bindPopup(`<b>${esc(d.Proveedor)}</b><br>${esc(d.Ciudad)}<br><a href="${esc(ir)}">Cómo llegar</a>`)});
+ if(g.length)mapa.fitBounds(L.featureGroup(g).getBounds().pad(.2),{maxZoom:12});
+}
 function pintar(){
  const app=document.getElementById("app");
- if(!cat){app.innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}">${c[1]}</button>`).join("")+`<small>${aviso}</small>`;return}
+ if(mapa){mapa.remove();mapa=null}
+ if(cat=="MAPA"){verMapa(app);return}
+ if(!cat){app.innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}">${c[1]}</button>`).join("")+`<button class="cat" data-c="MAPA">Mapa de gasolineras</button><small>${aviso}</small>`;return}
  const base=datos.filter(d=>si(d.Autorizado)&&d.Proveedor&&d["Categoría"]==cat);
  const ver=base.filter(d=>(!est||lista(d.Estado).some(e=>e==est||e=="Nacional"))&&(!tipo||lista(d["Tipo de Servicio"]).includes(tipo)));
  app.innerHTML=`<button class="back">Regresar</button>
@@ -57,3 +76,4 @@ async function cargar(){
  pintar()}
 pintar();cargar();
 </script></body></html>
+
